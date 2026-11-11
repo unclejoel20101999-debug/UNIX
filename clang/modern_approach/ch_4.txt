@@ -1,0 +1,4 @@
+In C, there are unary and binary operators;
+They require one and two operands respectively.
+
+
