@@ -1,0 +1,40 @@
+_G.love = require("love")
+
+function love.load()
+	_G.plr_arc = {
+	x = 256,
+	y = 324,
+	ang_1 = 5,
+	ang_2 = 7.5,
+}
+	end
+
+function love.update(dt)
+	-- Rotate
+	if love.keyboard.isDown("right") then
+		_G.plr_arc.ang_1 = _G.plr_arc.ang_1 + math.pi * dt
+		_G.plr_arc.ang_2 = _G.plr_arc.ang_2 + math.pi * dt
+	end
+	if love.keyboard.isDown("left") then
+		_G.plr_arc.ang_1 = _G.plr_arc.ang_1 - math.pi * dt
+		_G.plr_arc.ang_2 = _G.plr_arc.ang_2 - math.pi * dt
+	end
+	-- Move
+	if love.keyboard.isDown("a") then
+		_G.plr_arc.x = _G.plr_arc.x - 1
+	end
+	if love.keyboard.isDown("d") then
+		_G.plr_arc.x = _G.plr_arc.x + 1
+		end
+	if love.keyboard.isDown("w") then
+		_G.plr_arc.y = _G.plr_arc.y - 1
+		end
+	if love.keyboard.isDown("s") then
+		_G.plr_arc.y = _G.plr_arc.y + 1
+	end
+end
+
+function love.draw()
+	love.graphics.setColor(1, 0, 0)
+	love.graphics.arc("line", _G.plr_arc.x, _G.plr_arc.y, 45, _G.plr_arc.ang_1, _G.plr_arc.ang_2)
+end
