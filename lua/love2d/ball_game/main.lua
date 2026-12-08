@@ -64,7 +64,7 @@ function love.draw()
 	elseif game.state["main_menu"] then
 		btn.menu_btn.start_game:draw(10, 20, 10, 20)
 		btn.menu_btn.settings_game:draw(10, 70, 10, 20)
-		btn.menu_btn.exit_game:draw(10, 20, 120, 20)
+		btn.menu_btn.exit_game:draw(10, 120, 10, 20)
 	end
 
 	if not game.state["running"] then

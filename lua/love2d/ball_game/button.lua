@@ -18,19 +18,21 @@ function button (txt, func, func_param, wdh, hgt)
 			self.btn_x = btn_x or self.btn_x
 			self.btn_y = btn_y or self.btn_y
 
-			if txt_x then
-				self.txt_x = txt_x + self.btn_x
-			else
-				self.txt_x = self.btn_x
-			end
+			-- if txt_x then
+			-- 	self.txt_x = txt_x + self.btn_x
+			-- else
+			-- 	self.txt_x = self.btn_x
+			-- end
+			self.txt_x = self.btn_x + (txt_x or 0)
+			self.txt_y = self.btn_y + (txt_y or 0)
 
-			love.graphics.setColor(0, 255, 128)
+			love.graphics.setColor(0.0, 1.0, 0.5)
 			love.graphics.rectangle("fill", self.btn_x, self.btn_y, self.wdh, self.hgt)
 
 			love.graphics.setColor(0, 0, 0)
 			love.graphics.print(self.txt, self.txt_x, self.txt_y)
 
-			love.graphics.setColor(255, 255, 255)
+			love.graphics.setColor(1.0, 1.0, 1.0)
 		end
 	}
 end
