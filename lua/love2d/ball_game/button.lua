@@ -14,6 +14,20 @@ function button (txt, func, func_param, wdh, hgt)
 		txt_x = 0,
 		txt_y = 0,
 
+		isPressed = function (self, ms_x, ms_y, curs_radius)
+			if (ms_x + curs_radius >= self.btn_x) and (ms_x - curs_radius <= self.btn_x + self.wdh) then
+				if (ms_y + curs_radius >= self.btn_y) and (ms_y - curs_radius <= self.btn_y + self.hgt) then
+					if self.func_param then
+						self.func(self.func_param)
+					else
+						self.func()
+					end
+
+				end
+
+			end
+		end,
+
 		draw = function (self, btn_x, btn_y, txt_x, txt_y)
 			self.btn_x = btn_x or self.btn_x
 			self.btn_y = btn_y or self.btn_y
