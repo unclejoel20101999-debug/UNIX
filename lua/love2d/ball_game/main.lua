@@ -11,6 +11,11 @@ local game = {
 		pause_menu = false,
 		running = false,
 		end_menu = false,
+	},
+
+	pts = 0,
+	lvl = {
+		15, 30, 60, 120
 	}
 }
 
@@ -40,12 +45,23 @@ function love.mousepressed(x, y, btn, istouch, presses)
 	end
 end
 
-local function start_ng()
-	game.state["main_menu"] = false
-	game.state["running"] = true
-
-	table.insert(enemy_t, 1, _G.enemy())
+local function change_state(state)
+	game.state["main_menu"] = state == "main_menu"
+	game.state["pause_menu"] = state == "pause_menu"
+	game.state["running"] = state == "running"
+	game.state["end_menu"] = state == "end_menu"
 end
+
+local function start_ng()
+	change_state("running")
+
+	game.pts = 0
+
+	enemy_t = {
+		_G.enemy(1)
+	}
+end
+
 
 function love.load()
 	love.window.setTitle("Balls deep game")
@@ -58,13 +74,27 @@ function love.load()
 
 end
 
-function love.update()
+function love.update(dt)
 	plr.x, plr.y = love.mouse.getPosition()
 
 	if game.state["running"] then
 		for i = 1, #enemy_t do
-			enemy_t[i]:move(plr.x, plr.y)
+			if not enemy_t[i]:collide(plr.x, plr.y, plr.radius) then
+				enemy_t[i]:move(plr.x, plr.y)
+
+				for j = 1, #game.lvl do
+					if math.floor(game.pts) == game.lvl[j] then
+						table.insert(enemy_t, 1, _G.enemy(game.difficulty * (j + 1)))
+
+						game.pts = game.pts + 1
+					end
+				end
+			else
+				change_state("main_menu")
+			end
+
 		end
+		game.pts = game.pts + dt
 	end
 end
 
@@ -72,6 +102,8 @@ function love.draw()
 	for i = 1, #enemy_t do
 		enemy_t[i]:draw()
 	end
+
+	love.graphics.printf(math.floor(game.pts), love.graphics.newFont(18), 0, 10, love.graphics.getWidth(), "center")
 
 	love.graphics.printf("FPS: " ..
 		love.timer.getFPS(),
