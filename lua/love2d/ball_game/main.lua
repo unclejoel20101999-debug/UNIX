@@ -20,8 +20,26 @@ local game = {
 }
 
 local btn_t = {
-	menu_btn = {
+	btn_menu = {
 
+	},
+	btn_end = {
+
+	}
+}
+
+local font_t = {
+	small = {
+		font = love.graphics.newFont(12),
+		size = 12,
+	},
+	medium = {
+		font = love.graphics.newFont(16),
+		size = 16,
+	},
+	big = {
+		font = love.graphics.newFont(24),
+		size = 24,
 	}
 }
 
@@ -37,8 +55,12 @@ function love.mousepressed(x, y, btn, istouch, presses)
 	if not game.state["running"] then
 		if btn == 1 then
 			if game.state["main_menu"] or game.state["pause_menu"] then
-				for index in pairs(btn_t.menu_btn) do
-					btn_t.menu_btn[index]:isPressed(x, y, plr.radius)
+				for index in pairs(btn_t.btn_menu) do
+					btn_t.btn_menu[index]:isPressed(x, y, plr.radius)
+				end
+			elseif game.state["end_menu"] then
+				for index in pairs(btn_t.btn_end) do
+					btn_t.btn_end[index]:isPressed(x, y, plr.radius)
 				end
 			end
 		end
@@ -68,9 +90,13 @@ function love.load()
 	love.mouse.setVisible(false)
 
 
-	btn_t.menu_btn.start_game = button("Start Game", start_ng, nil, 100, 30)
-	btn_t.menu_btn.settings_game = button("Settings", nil, nil, 100, 30)
-	btn_t.menu_btn.exit_game = button("Exit Game", love.event.quit, nil, 100, 30)
+	btn_t.btn_menu.start_game = button("Start", start_ng, nil, 100, 30)
+	btn_t.btn_menu.settings_game = button("Settings", nil, nil, 100, 30)
+	btn_t.btn_menu.exit_game = button("Exit", love.event.quit, nil, 100, 30)
+
+	btn_t.btn_end.restart_game = button("Restart", start_ng, nil, 100, 30)
+	btn_t.btn_end.main_menu = button("Menu", change_state, "main_menu", 100, 30)
+	btn_t.btn_end.exit_game = button("Exit", love.event.quit, nil, 100, 30)
 
 end
 
@@ -90,7 +116,7 @@ function love.update(dt)
 					end
 				end
 			else
-				change_state("main_menu")
+				change_state("end_menu")
 			end
 
 		end
@@ -99,24 +125,32 @@ function love.update(dt)
 end
 
 function love.draw()
+	love.graphics.setFont(font_t.medium.font)
+
 	for i = 1, #enemy_t do
 		enemy_t[i]:draw()
 	end
 
-	love.graphics.printf(math.floor(game.pts), love.graphics.newFont(18), 0, 10, love.graphics.getWidth(), "center")
+	love.graphics.printf(math.floor(game.pts), font_t.medium.font, 0, 10, love.graphics.getWidth(), "center")
 
 	love.graphics.printf("FPS: " ..
 		love.timer.getFPS(),
-		love.graphics.newFont(16), 0, 0,
+		font_t.medium.font, 0, 0,
 		love.graphics.getWidth()
 	)
 
 	if game.state["running"] then
 		love.graphics.circle("fill", plr.x, plr.y, plr.radius)
 	elseif game.state["main_menu"] then
-		btn_t.menu_btn.start_game:draw(10, 20, 15, 10)
-		btn_t.menu_btn.settings_game:draw(10, 70, 15, 10)
-		btn_t.menu_btn.exit_game:draw(10, 120, 15, 10)
+		btn_t.btn_menu.start_game:draw(10, 20, 15, 10)
+		btn_t.btn_menu.settings_game:draw(10, 70, 15, 10)
+		btn_t.btn_menu.exit_game:draw(10, 120, 15, 10)
+	elseif game.state["end_menu"] then
+		btn_t.btn_end.restart_game:draw(love.graphics.getWidth() / 2.25, love.graphics.getHeight() / 1.8, 15, 10)
+		btn_t.btn_end.main_menu:draw(love.graphics.getWidth() / 2.25, love.graphics.getHeight() / 1.53, 15, 10)
+		btn_t.btn_end.exit_game:draw(love.graphics.getWidth() / 2.25, love.graphics.getHeight() / 1.33, 15, 10)
+
+		love.graphics.printf(math.floor(game.pts), font_t.big.font, 0, love.graphics.getHeight() / 2 - font_t.big.size, love.graphics.getWidth(), "center")
 	end
 
 	if not game.state["running"] then
